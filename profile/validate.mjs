@@ -8,7 +8,7 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const cardsDir = resolve(root, 'profile/cards');
 const files = (await readdir(cardsDir)).filter((file) => file.endsWith('.svg')).sort();
 const config = JSON.parse(await readFile(resolve(root, 'profile/config.json'), 'utf8'));
-const expectedCards = 8 + config.projects.length + config.links.length;
+const expectedCards = 7 + config.projects.length + config.links.length;
 assert.equal(files.length, expectedCards * 2, 'Every card should have light and dark variants.');
 assert.equal(config.projects.length, 4, 'The README should render four project cards.');
 let usesSampleData = true;
@@ -36,6 +36,7 @@ const readme = await readFile(resolve(root, 'README.md'), 'utf8');
 const pictureCount = [...readme.matchAll(/<picture>/g)].length;
 assert.equal(pictureCount, expectedCards, 'README should embed every generated card.');
 assert.doesNotMatch(readme, /<img(?![^>]*\balt=)/i, 'Every README image should include alt text.');
+assert.doesNotMatch(readme, /projects-heading/, 'README should not include a separate projects heading card.');
 for (let index = 0; index < config.projects.length; index++) {
   assert.ok(readme.includes(`<a href="${config.projects[index].url}"><picture>`), 'Every project card should link to its repository.');
 }

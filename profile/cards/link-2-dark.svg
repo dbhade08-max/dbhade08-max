@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title description" width="292" height="94" viewBox="0 0 292 94">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title description" width="292" height="120" viewBox="0 0 292 120">
   <title id="title">link 2 card</title>
   <desc id="description">Animated square-grid GitHub profile card for Darshan.</desc>
   <style>
@@ -11,5 +11,5 @@
     .main-text{fill:#FBF3EC}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   </style>
-  <rect x="1" y="1" width="290" height="92" rx="24" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/><text x="32" y="46" fill="#A98F8B" font-size="18" letter-spacing="1.2">CONNECT</text><rect x="23" y="42" width="48" height="38" rx="12" fill="#24100F" /><svg x="34" y="48" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#FF5A5E" stroke-width="2" stroke-linecap="round"><path d="M6 10v8M6 7h.01M10 18v-8m0 4c0-2.2 1.4-4 3.8-4 2.2 0 3.2 1.5 3.2 4v4"/></g></svg><text x="86" y="67" fill="#FBF3EC" font-size="17" >LinkedIn</text><text x="86" y="84" fill="#A98F8B" font-size="8" >OPEN PROFILE</text>
+  <rect x="1" y="1" width="290" height="118" rx="24" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/><text x="32" y="46" fill="#A98F8B" font-size="18" letter-spacing="1.2">CONNECT</text><rect x="23" y="61" width="48" height="38" rx="12" fill="#24100F" /><svg x="34" y="67" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#FF5A5E" stroke-width="2" stroke-linecap="round"><path d="M6 10v8M6 7h.01M10 18v-8m0 4c0-2.2 1.4-4 3.8-4 2.2 0 3.2 1.5 3.2 4v4"/></g></svg><text x="86" y="86" fill="#FBF3EC" font-size="17" >LinkedIn</text><text x="86" y="105" fill="#A98F8B" font-size="8" >OPEN PROFILE</text>
 </svg>

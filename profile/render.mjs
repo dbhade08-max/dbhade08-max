@@ -2,7 +2,6 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
 import subsetFont from 'subset-font';
 import * as simpleIcons from 'simple-icons';
 
@@ -11,7 +10,6 @@ const profileDir = resolve(root, 'profile');
 const cardsDir = resolve(profileDir, 'cards');
 const config = JSON.parse(await readFile(resolve(profileDir, 'config.json'), 'utf8'));
 const fontPath = resolve(root, 'node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2');
-const avatarPath = resolve(profileDir, 'avatar.jpg');
 const dataPath = resolve(profileDir, 'data/github.json');
 const light = {
   background: '#FBF3EC',
@@ -96,7 +94,6 @@ for (const theme of [light, dark]) {
     ['stats', renderStats(theme)],
     ['languages', renderLanguages(theme)],
     ['streak', renderStreak(theme)],
-    ['projects-heading', renderProjectsHeading(theme)],
     ...config.projects.map((project, index) => [`project-${index + 1}`, renderProject(theme, project)]),
     ...config.links.map((link, index) => [`link-${index + 1}`, renderLink(theme, link)]),
     ['footer', renderFooter(theme)]
@@ -308,55 +305,14 @@ function svgDocument(id, width, height, body, theme, font) {
 `;
 }
 
-async function makeAvatarGrid(theme) {
-  const metadata = await sharp(avatarPath).metadata();
-  if (!metadata.width || !metadata.height) throw new Error('Could not read the profile photo dimensions.');
-  const cropSize = Math.round(Math.min(metadata.width * 0.72, metadata.height * 0.56));
-  const left = Math.max(0, Math.round((metadata.width - cropSize) / 2));
-  const top = Math.max(0, Math.round(metadata.height * 0.055));
-  const { data: pixels, info } = await sharp(avatarPath)
-    .extract({
-      left,
-      top: Math.min(top, metadata.height - cropSize),
-      width: cropSize,
-      height: cropSize
-    })
-    .resize(40, 40, { fit: 'fill' })
-    .removeAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const shades = theme === light
-    ? ['#F7C6BF', '#F08A80', '#E1141A', '#C30F16', '#9A0B10', '#65070B', '#3C0508']
-    : ['#FFAAA7', '#FF5A5E', '#E1141A', '#B9161E', '#9A1218', '#5A0D12', '#321012'];
-  const items = [];
-  const step = 8;
-  for (let y = 0; y < 40; y++) {
-    for (let x = 0; x < 40; x++) {
-      const offset = (y * info.width + x) * info.channels;
-      const red = pixels[offset];
-      const green = pixels[offset + 1];
-      const blue = pixels[offset + 2];
-      if (red > 246 && green > 246 && blue > 246) continue;
-      const brightness = (red * 0.299 + green * 0.587 + blue * 0.114) / 255;
-      const shade = Math.min(shades.length - 1, Math.floor((1 - brightness) * shades.length));
-      items.push({
-        x: 64 + x * step,
-        y: 62 + y * step,
-        size: 6,
-        radius: 2,
-        fill: shades[shade]
-      });
-    }
-  }
-  return items;
-}
-
 async function renderHeader(theme) {
   const width = 1280;
   const height = 420;
   const name = config.name.toUpperCase();
   if (name.length > 8) throw new Error('The header name must be 8 characters or fewer.');
   const cellSize = 12;
+  const nameWidth = (name.length - 1) * cellSize * 6 + cellSize * 4 + 9;
+  const nameStartX = (width - nameWidth) / 2;
   const nameSquares = [];
   for (let charIndex = 0; charIndex < name.length; charIndex++) {
     const glyph = pixelFont[name[charIndex]];
@@ -365,7 +321,7 @@ async function renderHeader(theme) {
       for (let column = 0; column < 5; column++) {
         if (glyph[row][column] !== '1') continue;
         nameSquares.push({
-          x: 558 + charIndex * (cellSize * 6) + column * cellSize,
+          x: nameStartX + charIndex * (cellSize * 6) + column * cellSize,
           y: 148 + row * cellSize,
           size: 9,
           fill: theme.bright
@@ -374,33 +330,29 @@ async function renderHeader(theme) {
     }
   }
   const { css, shapes } = animatedSquareMarkup(nameSquares);
-  const avatar = await makeAvatarGrid(theme);
   const backgroundSquares = [];
   let seed = 41;
   for (let y = 0; y < 12; y++) {
-    for (let x = 0; x < 53; x++) {
+    for (let x = 0; x < 89; x++) {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       const level = seed % 5;
       if (level < 2) continue;
-      backgroundSquares.push(rect(548 + x * 13, 118 + y * 13, 8, 8, theme.squares[level - 1], 2, 'opacity=".32"'));
+      backgroundSquares.push(rect(64 + x * 13, 118 + y * 13, 8, 8, theme.squares[level - 1], 2, 'opacity=".32"'));
     }
   }
-  const portrait = avatar.map((item) => rect(item.x, item.y, item.size, item.size, item.fill, item.radius)).join('');
   const content = [
     cardBase(width, height, theme, 'PROFILE / 01'),
     `<g aria-label="Contribution grid name">${backgroundSquares.join('')}${shapes}</g>`,
     `<defs><linearGradient id="header-sweep" x1="0" x2="1"><stop offset="0" stop-color="${theme.accent}" stop-opacity="0"/><stop offset=".5" stop-color="${theme.accent}" stop-opacity=".18"/><stop offset="1" stop-color="${theme.accent}" stop-opacity="0"/></linearGradient></defs>`,
-    `<rect class="sweep" x="540" y="110" width="650" height="170" fill="url(#header-sweep)"/>`,
-    portrait,
-    ...wrapDescription(config.role, 52).map((line, index) => text(558, 286 + index * 24, line, 16, theme.text)),
-    text(558, 343, `LOCATION / ${config.location.toUpperCase()}`, 14, theme.secondary),
-    text(64, 395, '40 x 40 / FACE GRID', 12, theme.secondary)
+    `<rect class="sweep" x="64" y="110" width="1152" height="170" fill="url(#header-sweep)"/>`,
+    ...wrapDescription(config.role, 68).map((line, index) => text(width / 2, 286 + index * 24, line, 16, theme.text, 'text-anchor="middle"')),
+    text(width / 2, 343, `LOCATION / ${config.location.toUpperCase()}`, 14, theme.secondary, 'text-anchor="middle"')
   ].join('');
   return {
     width,
     height,
     markup: content,
-    css: `${css}.sweep{animation:sweep 12s ease-in-out infinite;transform-box:fill-box}@keyframes sweep{0%,68%{transform:translateX(-710px);opacity:0}70%{opacity:.9}84%{transform:translateX(710px);opacity:0}100%{transform:translateX(710px);opacity:0}}`
+    css: `${css}.sweep{animation:sweep 12s ease-in-out infinite;transform-box:fill-box}@keyframes sweep{0%,68%{transform:translateX(-1280px);opacity:0}70%{opacity:.9}84%{transform:translateX(1280px);opacity:0}100%{transform:translateX(1280px);opacity:0}}`
   };
 }
 
@@ -690,16 +642,6 @@ function renderStreak(theme) {
   };
 }
 
-function renderProjectsHeading(theme) {
-  const width = 1280;
-  const height = 112;
-  return {
-    width,
-    height,
-    markup: `${cardBase(width, height, theme, 'PROJECTS / SELECTED REPOSITORIES')}${text(32, 84, 'A few things I have built and explored.', 18, theme.text)}`
-  };
-}
-
 function wrapDescription(description, maxChars = 70) {
   const words = description.split(/\s+/);
   const lines = [];
@@ -745,17 +687,17 @@ function renderProject(theme, project) {
 
 function renderLink(theme, link) {
   const width = 292;
-  const height = 94;
+  const height = 120;
   const icon = link.icon === 'github' ? 'GitHub' : link.icon === 'linkedin' ? 'LinkedIn' : link.label;
   return {
     width,
     height,
     markup: [
       cardBase(width, height, theme, 'CONNECT'),
-      rect(23, 42, 48, 38, theme.squares[0], 12),
-      drawIcon(icon, 34, 48, 26, theme.accent),
-      text(86, 67, link.label, 17, theme.text),
-      text(86, 84, 'OPEN PROFILE', 8, theme.secondary)
+      rect(23, 61, 48, 38, theme.squares[0], 12),
+      drawIcon(icon, 34, 67, 26, theme.accent),
+      text(86, 86, link.label, 17, theme.text),
+      text(86, 105, 'OPEN PROFILE', 8, theme.secondary)
     ].join('')
   };
 }
@@ -788,7 +730,7 @@ function picture(name, alt, width = '100%') {
 
 function renderReadme() {
   const lines = [
-    picture('header', `${config.name}, ${config.role}, with a pixel-grid portrait.`, '100%'),
+    picture('header', `${config.name}, ${config.role}, with centered animated pixel lettering.`, '100%'),
     '',
     picture('about', 'Commit-style about panel showing current work, learning, recent project, and start year.', '100%'),
     '',
@@ -800,8 +742,6 @@ function renderReadme() {
     '</tr></table>',
     '',
     picture('streak', 'Full-year contribution calendar with current and longest streak details.', '100%'),
-    '',
-    picture('projects-heading', 'Selected GitHub projects.', '100%'),
     '',
     '<table width="100%"><tr>',
     ...config.projects.slice(0, 2).map((project, index) => `<td width="49%" valign="top"><a href="${escapeXml(project.url)}">${picture(`project-${index + 1}`, `${project.name}: ${project.description}`, '100%')}</a></td>`),
@@ -826,7 +766,6 @@ function renderPreview() {
     'stats',
     'languages',
     'streak',
-    'projects-heading',
     ...config.projects.map((_, index) => `project-${index + 1}`),
     ...config.links.map((_, index) => `link-${index + 1}`),
     'footer'

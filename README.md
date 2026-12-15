@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="Darshan, Aspiring DevOps engineer focused on cloud, automation, and reliable infrastructure, with a pixel-grid portrait." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="Darshan, Aspiring DevOps engineer focused on cloud, automation, and reliable infrastructure, with centered animated pixel lettering." width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="Commit-style about panel showing current work, learning, recent project, and start year." width="100%"></picture>
 
@@ -10,8 +10,6 @@
 </tr></table>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Full-year contribution calendar with current and longest streak details." width="100%"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg"><img src="profile/cards/projects-heading-light.svg" alt="Selected GitHub projects." width="100%"></picture>
 
 <table width="100%"><tr>
 <td width="49%" valign="top"><a href="https://github.com/dbhade08-max/DEEPFAKE-DETECTION-"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" alt="DEEPFAKE-DETECTION-: A Flask portal that analyzes deepfake images and videos and produces reports." width="100%"></picture></a></td>
