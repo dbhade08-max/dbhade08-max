@@ -1,0 +1,86 @@
+{
+  "username": "dbhade08-max",
+  "name": "Darshan",
+  "role": "Aspiring DevOps engineer focused on cloud, automation, and reliable infrastructure",
+  "location": "India",
+  "about": [
+    {
+      "message": "Building DevOps automation projects",
+      "date": "today"
+    },
+    {
+      "message": "Learning CI/CD, containers, Kubernetes, and infrastructure as code",
+      "date": "this week"
+    },
+    {
+      "message": "Built a Flask portal for deepfake image and video analysis",
+      "date": "Jun 2026"
+    },
+    {
+      "message": "Started my DevOps journey",
+      "date": "2026"
+    }
+  ],
+  "stack": [
+    "Bash",
+    "Python",
+    "Linux",
+    "Ubuntu",
+    "AWS",
+    "Docker",
+    "Kubernetes",
+    "Jenkins",
+    "Terraform",
+    "Ansible",
+    "Git",
+    "GitHub",
+    "Networking"
+  ],
+  "projects": [
+    {
+      "name": "DEEPFAKE-DETECTION-",
+      "url": "https://github.com/dbhade08-max/DEEPFAKE-DETECTION-",
+      "description": "A Flask portal that analyzes deepfake images and videos and produces reports.",
+      "language": "Python",
+      "tags": ["Flask", "Computer vision", "Video analysis"]
+    },
+    {
+      "name": "skills-getting-started-with-github-copilot",
+      "url": "https://github.com/dbhade08-max/skills-getting-started-with-github-copilot",
+      "description": "A completed GitHub Skills exercise introducing GitHub Copilot.",
+      "language": "JavaScript",
+      "tags": ["GitHub Skills", "Copilot", "JavaScript"]
+    },
+    {
+      "name": "skills-introduction-to-codeql",
+      "url": "https://github.com/dbhade08-max/skills-introduction-to-codeql",
+      "description": "A hands-on GitHub Skills exercise exploring CodeQL code scanning.",
+      "language": "Python",
+      "tags": ["GitHub Skills", "CodeQL", "Code scanning"]
+    },
+    {
+      "name": "skills-introduction-to-git",
+      "url": "https://github.com/dbhade08-max/skills-introduction-to-git",
+      "description": "A GitHub Skills exercise covering Git fundamentals and collaboration.",
+      "language": "Shell",
+      "tags": ["Git", "GitHub Skills", "Shell"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/dbhade08-max",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/darshan-bhade-aa3b31269",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:dbhade08@gmail.com",
+      "icon": "email"
+    }
+  ]
+}
